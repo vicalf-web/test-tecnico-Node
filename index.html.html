@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Evaluación Técnica Fullstack</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; max-width: 800px; margin: 40px auto; padding: 20px; background: #f4f7f6; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        h1 { color: #2c3e50; }
+        .question { font-weight: bold; margin-bottom: 10px; }
+        .options label { display: block; background: #ebf2f1; margin: 5px 0; padding: 10px; border-radius: 4px; cursor: pointer; }
+        .options input { margin-right: 10px; }
+        button { background: #27ae60; color: white; border: none; padding: 12px 20px; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        #result { display: none; margin-top: 20px; padding: 20px; background: #d1ecf1; border-radius: 8px; word-break: break-all; }
+    </style>
+</head>
+<body>
+    <h1>Evaluación Técnica: Node.js / SQL / AWS</h1>
+    <p>Responde todas las preguntas. Al finalizar, copia el código generado y envíalo al reclutador.</p>
+    <div id="quiz-container"></div>
+    <button onclick="generateResult()">Finalizar y Generar Código</button>
+    <div id="result">
+        <strong>Examen Finalizado. Copia el siguiente código:</strong>
+        <p id="result-code"></p>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "Diferencia entre Promesas: ¿Qué sucede si Promise.all() falla?", o: ["A) Catch inmediato", "B) Espera todas", "C) Reintenta"] },
+            { q: "Callbacks vs Promesas: ¿Cuál es la ventaja de la promesa?", o: ["A) Son sincrónicas", "B) Evitan Callback Hell", "C) Solo Node.js"] },
+            { q: "Scope: ¿Qué pasa al reasignar un 'const'?", o: ["A) Cambia valor", "B) Lanza TypeError", "C) Se hace objeto"] },
+            { q: "Arrays: ¿Cómo obtienes [1,2,3,4] de [[1,2],[3,4]]?", o: ["A) map()", "B) flat() / flatMap()", "C) reduce()"] },
+            { q: "Node.js: ¿Cómo procesarías una tarea pesada de CPU?", o: ["A) Worker Threads", "B) Más instancias", "C) setImmediate()"] },
+            { q: "DB: ¿Qué es el particionamiento de tablas?", o: ["A) Dividir en segmentos", "B) Copia JSON", "C) Borrar datos"] },
+            { q: "DB: Objetivo de la Normalización:", o: ["A) Lentitud segura", "B) Eliminar redundancia", "C) Permisos"] },
+            { q: "AWS: Diferencia EC2 vs Lambda:", o: ["A) Gestión de SO", "B) Precio gratis", "C) Propósito"] },
+            { q: "Backend: Error 500 sin logs:", o: ["A) Reiniciar", "B) Replicar en QA", "C) Cambiar puerto"] },
+            { q: "Archivos: Leer 5GB planos de forma eficiente:", o: ["A) readFileSync", "B) Streams", "C) .split('\\n')"] }
+        ];
+
+        const container = document.getElementById('quiz-container');
+        questions.forEach((item, index) => {
+            let html = `<div class="card"><div class="question">${index + 1}. ${item.q}</div><div class="options">`;
+            item.o.forEach((opt, i) => {
+                html += `<label><input type="radio" name="q${index}" value="${String.fromCharCode(65 + i)}"> ${opt}</label>`;
+            });
+            html += `</div></div>`;
+            container.innerHTML += html;
+        });
+
+        function generateResult() {
+            let res = "";
+            questions.forEach((_, i) => {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                res += (selected ? selected.value : "X");
+            });
+            document.getElementById('result').style.display = 'block';
+            document.getElementById('result-code').innerText = btoa(res); // Codifica en Base64 para que no sea obvio
+            window.scrollTo(0, document.body.scrollHeight);
+        }
+    </script>
+</body>
+</html>
